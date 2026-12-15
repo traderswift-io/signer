@@ -34,7 +34,7 @@ Here `Fsum` is the founders' total power, `fmax` the largest founder's power and
 ## 1. Machine
 
 - Linux x86_64, 1 vCPU, 2 GB RAM, 20 GB disk is enough today. The binary is about 115 MB; a node used about 150 MB of memory after 10 minutes; the chain was 6.5 MB at height 499.
-- A public IP, fixed if you can. Our nodes accept p2p on 26656 from anywhere.
+- A public IP, fixed if you can. Our public peers (the sentry nodes in `peers.txt`) accept p2p on 26656 from anywhere. The signer nodes that hold key shares accept p2p only from the sentries and from each other, their addresses are never published, and they never register an endpoint IP.
 - A clock kept by NTP.
 - No other service on the machine needs our trust. Keep it to yourself.
 
@@ -86,6 +86,8 @@ sha256sum -c genesis.sha256                     # must print: genesis.json: OK
 sudo -u signer cp genesis.json /var/lib/signer/chain/config/genesis.json
 paste -sd, peers.txt                            # your persistent_peers value
 ```
+
+`peers.txt` lists the sentry nodes only. They hold no keys.
 
 In `config/config.toml`:
 
